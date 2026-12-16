@@ -455,10 +455,13 @@ var FX = (function(){
     cx.beginPath();
     cx.rect(0, y0 - 1, W, h + 2);
     cx.clip();
-    var sx = (0 - g.dx) / g.sc, sy = (y0 - g.dy) / g.sc;
-    var sw = W / g.sc, sh = h / g.sc;
-    if(vertical) cx.drawImage(img, sx, sy, sw, sh, g.dx, y0 + shift, W, h);
-    else cx.drawImage(img, sx, sy, sw, sh, g.dx + shift, y0, W, h);
+    var sx = Math.max(0, (0 - g.dx) / g.sc);
+    var sw = Math.min(g.iw - sx, W / g.sc);
+    var sy = Math.max(0, (y0 - g.dy) / g.sc);
+    var sh = Math.min(g.ih - sy, h / g.sc);
+    var dx = g.dx + sx * g.sc, dy2 = g.dy + sy * g.sc;
+    if(vertical) cx.drawImage(img, sx, sy, sw, sh, dx, dy2 + shift, sw * g.sc, sh * g.sc);
+    else cx.drawImage(img, sx, sy, sw, sh, dx + shift, dy2, sw * g.sc, sh * g.sc);
     cx.restore();
     cx.globalAlpha = 1;
   }
