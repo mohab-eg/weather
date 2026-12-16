@@ -431,9 +431,9 @@ var FX = (function(){
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    off.width = Math.max(1, Math.round(W * 0.5));
-    off.height = Math.max(1, Math.round(H * 0.5));
-    ox.setTransform(0.5, 0, 0, 0.5, 0, 0);
+    off.width = Math.max(1, Math.round(W * 0.4));
+    off.height = Math.max(1, Math.round(H * 0.4));
+    ox.setTransform(0.4, 0, 0, 0.4, 0, 0);
     if(freezeT !== null){ var im = activeImg(); if(im) draw(freezeT, im); }
   }
   function activeImg(){
@@ -532,7 +532,7 @@ var FX = (function(){
 
     /* leaves: the picture swaying a few pixels, clipped to foliage by the mask */
     ox.clearRect(0, 0, W, H);
-    var yTop = H * FOL, yBot = H * FOL_B, n = 14;
+    var yTop = H * FOL, yBot = H * FOL_B, n = 8;
     var gust = .60 + .40 * Math.sin(tt * p.sp * .55);
     for(i = 0; i < n; i++){
       var y0 = yTop + (yBot - yTop) * i / n;
@@ -589,8 +589,6 @@ var FX = (function(){
   function frame(now){
     if(cv.clientWidth !== W || cv.clientHeight !== H) size();
     if(t0 == null) t0 = now;
-    if(now - lastFrame < 32){ raf = requestAnimationFrame(frame); return; }
-    lastFrame = now;
     var tt = (now - t0) / 1000;
     var img = activeImg();
     if(img){
@@ -635,4 +633,4 @@ FX.start();
 </body>
 </html>
 
-<!-- wx10 -->
+<!-- wx11 -->
